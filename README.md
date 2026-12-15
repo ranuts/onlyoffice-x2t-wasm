@@ -1,5 +1,16 @@
 # Build OnlyOffice x2t for WebAssembly
 
+## ranuts/onlyoffice-x2t-wasm Build & Release Workflow
+
+This fork maintains the `x2t.wasm` build used by [ranuts/document](https://github.com/ranuts/document), forked from [cryptpad/onlyoffice-x2t-wasm](https://github.com/cryptpad/onlyoffice-x2t-wasm).
+
+### CI & Release Workflow
+Workflow: `.github/workflows/github-actions-release.yml` (runs on `ubuntu-latest`, takes ~35 minutes via Docker + Emscripten):
+- **Manual `workflow_dispatch`**: builds `./build/x2t.zip` + `./build/x2t.zip.sha512` and uploads them as a GitHub Actions artifact.
+- **Push tag `ranuts-v*` or `v*`** (e.g. `git tag ranuts-v9.3.2-1 && git push origin ranuts-v9.3.2-1`): builds and automatically publishes a GitHub Release with `x2t.zip` and `x2t.zip.sha512`.
+
+---
+
 ## Modifications by CryptPad
 
 This repository contains a modified copy of https://github.com/ONLYOFFICE/core.git in `/core`. These modifications are made to be able to compile `x2t` to WebAssembly.
