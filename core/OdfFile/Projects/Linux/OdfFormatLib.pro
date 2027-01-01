@@ -37,7 +37,10 @@ SOURCES += \
 	odf_converter.cpp \
 	odf_datatypes.cpp \
 	odf_reader.cpp \
-	odf_writer.cpp
+	odf_writer.cpp \
+	../../Reader/Converter/StarMath2OOXML/cconversionsmtoooxml.cpp \
+	../../Reader/Converter/StarMath2OOXML/conversionmathformula.cpp \
+	../../Reader/Converter/StarMath2OOXML/cstarmathpars.cpp
 }
 
 core_debug {
