@@ -498,7 +498,7 @@ xmlTextReaderFreeNode(xmlTextReaderPtr reader, xmlNodePtr cur) {
  * Deallocate the memory used by an ID hash table.
  */
 static void
-xmlTextReaderFreeIDEntry(void *id, const xmlChar *name ATTRIBUTE_UNUSED) {
+xmlTextReaderFreeIDEntry(void *id, xmlChar *name ATTRIBUTE_UNUSED) {
     xmlFreeID((xmlIDPtr) id);
 }
 

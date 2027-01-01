@@ -1598,7 +1598,7 @@ xmlAddElementDecl(xmlValidCtxtPtr ctxt,
  * Deallocate the memory used by an element hash table.
  */
 static void
-xmlFreeElementEntry(void *elem, const xmlChar *name ATTRIBUTE_UNUSED) {
+xmlFreeElementEntry(void *elem, xmlChar *name ATTRIBUTE_UNUSED) {
     xmlFreeElement((xmlElementPtr) elem);
 }
 
@@ -2149,7 +2149,7 @@ xmlAddAttributeDecl(xmlValidCtxtPtr ctxt,
  * Deallocate the memory used by an entities hash table.
  */
 static void
-xmlFreeAttributeEntry(void *attr, const xmlChar *name ATTRIBUTE_UNUSED) {
+xmlFreeAttributeEntry(void *attr, xmlChar *name ATTRIBUTE_UNUSED) {
     xmlFreeAttribute((xmlAttributePtr) attr);
 }
 
@@ -2426,7 +2426,7 @@ xmlAddNotationDecl(xmlValidCtxtPtr ctxt, xmlDtdPtr dtd,
  * Deallocate the memory used by an entities hash table.
  */
 static void
-xmlFreeNotationEntry(void *notation, const xmlChar *name ATTRIBUTE_UNUSED) {
+xmlFreeNotationEntry(void *notation, xmlChar *name ATTRIBUTE_UNUSED) {
     xmlFreeNotation((xmlNotationPtr) notation);
 }
 
@@ -2669,7 +2669,7 @@ xmlAddID(xmlValidCtxtPtr ctxt, xmlDocPtr doc, const xmlChar *value,
  * Deallocate the memory used by an ID hash table.
  */
 static void
-xmlFreeIDEntry(void *id, const xmlChar *name ATTRIBUTE_UNUSED) {
+xmlFreeIDEntry(void *id, xmlChar *name ATTRIBUTE_UNUSED) {
     xmlFreeID((xmlIDPtr) id);
 }
 
@@ -3015,7 +3015,7 @@ failed:
  * Deallocate the memory used by an Ref hash table.
  */
 static void
-xmlFreeRefListEntry(void *ref, const xmlChar *name ATTRIBUTE_UNUSED) {
+xmlFreeRefListEntry(void *ref, xmlChar *name ATTRIBUTE_UNUSED) {
     xmlFreeRefList((xmlListPtr) ref);
 }
 
