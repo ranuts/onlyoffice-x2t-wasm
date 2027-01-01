@@ -169,7 +169,11 @@ HyphenDict* hnj_hyphen_load_stream(std::istream &in)
 */
 
   /* put in the fallback states */
+#ifdef HASH_SIZE
 	for (i = 0; i < HASH_SIZE; i++)
+#else
+	for (i = 0; i < (int)hashtab->size; i++)
+#endif
 		for (e = hashtab->entries[i]; e; e = e->next)
 		{
 			if (*(e->key)) for (j = 1; 1; j++)
@@ -184,7 +188,11 @@ HyphenDict* hnj_hyphen_load_stream(std::istream &in)
 		}
 
 #ifdef VERBOSE
+#ifdef HASH_SIZE
   for (i = 0; i < HASH_SIZE; i++)
+#else
+  for (i = 0; i < (int)hashtab->size; i++)
+#endif
 	for (e = hashtab->entries[i]; e; e = e->next)
 	  {
 	printf ("%d string %s state %d, fallback=%d\n", i, e->key, e->val,
