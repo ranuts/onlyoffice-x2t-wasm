@@ -323,6 +323,9 @@ SOURCES += \
 	../../Reader/Converter/xlsx_utils.cpp \
 	../../Reader/Converter/xlsx_xf.cpp \
 	../../Reader/Converter/StarMath2OOXML/cooxml2odf.cpp \
+	../../Reader/Converter/StarMath2OOXML/cconversionsmtoooxml.cpp \
+	../../Reader/Converter/StarMath2OOXML/conversionmathformula.cpp \
+	../../Reader/Converter/StarMath2OOXML/cstarmathpars.cpp \
 	\
 	../../Writer/Format/office_document.cpp \
 	../../Writer/Format/office_forms.cpp \
