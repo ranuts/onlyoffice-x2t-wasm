@@ -24,6 +24,9 @@ jobs:
           ./build.sh
           ls -lh ./build/
 
+      - name: Verify x2t.wasm brotli integrity and conversion regression suite
+        run: node scripts/verify-x2t.mjs ./build/x2t.zip
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
