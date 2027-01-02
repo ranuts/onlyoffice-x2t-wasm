@@ -1597,9 +1597,14 @@ xmlAddElementDecl(xmlValidCtxtPtr ctxt,
  *
  * Deallocate the memory used by an element hash table.
  */
+static void
+xmlFreeElementEntry(void *elem, xmlChar *name ATTRIBUTE_UNUSED) {
+    xmlFreeElement((xmlElementPtr) elem);
+}
+
 void
 xmlFreeElementTable(xmlElementTablePtr table) {
-    xmlHashFree(table, (xmlHashDeallocator) xmlFreeElement);
+    xmlHashFree(table, xmlFreeElementEntry);
 }
 
 #ifdef LIBXML_TREE_ENABLED
@@ -2143,9 +2148,14 @@ xmlAddAttributeDecl(xmlValidCtxtPtr ctxt,
  *
  * Deallocate the memory used by an entities hash table.
  */
+static void
+xmlFreeAttributeEntry(void *attr, xmlChar *name ATTRIBUTE_UNUSED) {
+    xmlFreeAttribute((xmlAttributePtr) attr);
+}
+
 void
 xmlFreeAttributeTable(xmlAttributeTablePtr table) {
-    xmlHashFree(table, (xmlHashDeallocator) xmlFreeAttribute);
+    xmlHashFree(table, xmlFreeAttributeEntry);
 }
 
 #ifdef LIBXML_TREE_ENABLED
@@ -2415,9 +2425,14 @@ xmlAddNotationDecl(xmlValidCtxtPtr ctxt, xmlDtdPtr dtd,
  *
  * Deallocate the memory used by an entities hash table.
  */
+static void
+xmlFreeNotationEntry(void *notation, xmlChar *name ATTRIBUTE_UNUSED) {
+    xmlFreeNotation((xmlNotationPtr) notation);
+}
+
 void
 xmlFreeNotationTable(xmlNotationTablePtr table) {
-    xmlHashFree(table, (xmlHashDeallocator) xmlFreeNotation);
+    xmlHashFree(table, xmlFreeNotationEntry);
 }
 
 #ifdef LIBXML_TREE_ENABLED
@@ -2653,9 +2668,14 @@ xmlAddID(xmlValidCtxtPtr ctxt, xmlDocPtr doc, const xmlChar *value,
  *
  * Deallocate the memory used by an ID hash table.
  */
+static void
+xmlFreeIDEntry(void *id, xmlChar *name ATTRIBUTE_UNUSED) {
+    xmlFreeID((xmlIDPtr) id);
+}
+
 void
 xmlFreeIDTable(xmlIDTablePtr table) {
-    xmlHashFree(table, (xmlHashDeallocator) xmlFreeID);
+    xmlHashFree(table, xmlFreeIDEntry);
 }
 
 /**
@@ -2755,7 +2775,7 @@ xmlRemoveID(xmlDocPtr doc, xmlAttrPtr attr) {
         return(-1);
     }
 
-    xmlHashRemoveEntry(table, ID, (xmlHashDeallocator) xmlFreeID);
+    xmlHashRemoveEntry(table, ID, xmlFreeIDEntry);
     xmlFree(ID);
     attr->atype = 0;
     return(0);
@@ -2994,9 +3014,14 @@ failed:
  *
  * Deallocate the memory used by an Ref hash table.
  */
+static void
+xmlFreeRefListEntry(void *ref, xmlChar *name ATTRIBUTE_UNUSED) {
+    xmlFreeRefList((xmlListPtr) ref);
+}
+
 void
 xmlFreeRefTable(xmlRefTablePtr table) {
-    xmlHashFree(table, (xmlHashDeallocator) xmlFreeRefList);
+    xmlHashFree(table, xmlFreeRefListEntry);
 }
 
 /**
@@ -3093,8 +3118,7 @@ xmlRemoveRef(xmlDocPtr doc, xmlAttrPtr attr) {
 
     /*If the list is empty then remove the list entry in the hash */
     if (xmlListEmpty(ref_list))
-        xmlHashUpdateEntry(table, ID, NULL, (xmlHashDeallocator)
-        xmlFreeRefList);
+        xmlHashUpdateEntry(table, ID, NULL, xmlFreeRefListEntry);
     xmlFree(ID);
     return(0);
 }
