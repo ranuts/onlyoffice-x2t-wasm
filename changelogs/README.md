@@ -33,4 +33,5 @@ Use generic placeholders (`/Users/me/...`) instead.
 
 | Date       | File                                                                                                       | PR / Issue | One-liner                                                                                                      |
 | ---------- | ---------------------------------------------------------------------------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------- |
+| 2027-01-02 | [2027-01-02-fix-odt-xml-id-and-add-ci-verify.md](./2027-01-02-fix-odt-xml-id-and-add-ci-verify.md)         | [document#384](https://github.com/ranuts/document/issues/384) | Fix `libxml2` `xmlHashDeallocator` signature mismatch on ODT `xml:id`, fix `TextHyphen.cpp`/`build.sh`, and add post-build `verify-x2t.mjs` CI gate |
 | 2027-01-01 | [2027-01-01-establish-agents-and-changelog-governance.md](./2027-01-01-establish-agents-and-changelog-governance.md) | —          | Establish `AGENTS.md` (`CLAUDE.md` symlink), `changelogs/` process-log convention, and `changelog-guard.yml` CI gate |
